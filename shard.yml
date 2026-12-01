@@ -1,0 +1,5 @@
+name: spirv
+version: 0.1.0
+crystal: ">= 1.19.1"
+license: MIT
+description: Pure Crystal SPIR-V module reader, reflection and assembler
