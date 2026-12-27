@@ -1,5 +1,6 @@
 require "./spirv/opcodes"
 require "./spirv/module"
+require "./spirv/instruction_stats"
 require "./spirv/assembler"
 require "./spirv/transform"
 
