@@ -33,6 +33,22 @@ block.members.first.offset               # => 0
 - `#type_name(type)` gives readable names such as `float4x4`, `float4[23]` and `sampler2D`.
 - `#name`, `#member_name`, `#decoration`, `#member_decoration` and `#constant` expose the underlying tables; `#instructions` keeps every instruction.
 
+## Static instruction counts
+
+```crystal
+stats = mod.instruction_stats(entry)
+stats.total
+stats.count(SPIRV::Op::Load)
+stats.image_reads
+stats.image_writes
+stats.branches
+stats.loops
+```
+
+Each entry includes all blocks of every function reachable through direct calls. Each function body counts once, even if called repeatedly. Each call site counts as an instruction. The raw `histogram` uses numeric opcodes and includes unknown operations. Function delimiters, parameters, labels, no-ops, line markers and debug or nonsemantic extension instructions are excluded.
+
+`image_reads` counts core samples, fetches, gathers and reads including sparse forms. Queries are excluded. `image_writes` counts `OpImageWrite`. Branches count conditional branches and switches, and loops count structured loop merges. These are static SPIR-V counts. Runtime branch choices, loop iterations and driver optimizations can change the work performed by the GPU.
+
 The reader trusts the module's structure beyond those checks. Validate untrusted SPIR-V before relying on its semantics.
 
 ## Development

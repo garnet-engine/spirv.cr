@@ -5,6 +5,7 @@ module SPIRV
     Source            =   3
     Name              =   5
     MemberName        =   6
+    Line              =   8
     Extension         =  10
     ExtInstImport     =  11
     ExtInst           =  12
@@ -27,17 +28,31 @@ module SPIRV
     TypePointer       =  32
     TypeFunction      =  33
     Constant          =  43
+    ConstantComposite =  44
     Function          =  54
+    FunctionParameter =  55
     FunctionEnd       =  56
+    FunctionCall      =  57
     Variable          =  59
     Load              =  61
+    Store             =  62
     AccessChain       =  65
     Decorate          =  71
     MemberDecorate    =  72
+    LoopMerge         = 246
     Label             = 248
+    Branch            = 249
+    BranchConditional = 250
+    Switch            = 251
     Return            = 253
-    Store             =  62
-    ConstantComposite =  44
+
+    ImageSampleImplicitLod       =  87
+    ImageRead                    =  98
+    ImageWrite                   =  99
+    ImageSparseSampleImplicitLod = 305
+    ImageSparseDrefGather        = 315
+    NoLine                       = 317
+    ImageSparseRead              = 320
 
     # Whether this opcode declares a type (`OpTypeVoid` through `OpTypeFunction`).
     def type_declaration? : Bool
